@@ -61,7 +61,8 @@ func (p *SlitPattern) Intensity(theta float64) float64 {
 
 // LinePosition 返回屏上离开光轴的线距离 y=L·tanθ。
 func (p *SlitPattern) LinePosition(theta float64) float64 {
-	return p.ScreenDistance * math.Tan(theta)
+	v := p.ScreenDistance * math.Tan(theta)
+	return takeLineLive(v)
 }
 
 // IntensityAtLineY 由屏上位置 y 反推出射角后求强度 I(y)=I(atan(y/L))。
