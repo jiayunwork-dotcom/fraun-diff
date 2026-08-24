@@ -56,7 +56,9 @@ func (p *SlitPattern) Beta(theta float64) float64 {
 
 // Intensity 返回单缝在出射角 θ 处的归一化强度 I(θ)=sinc²(β)。
 func (p *SlitPattern) Intensity(theta float64) float64 {
-	return SincSquare(p.Beta(theta))
+	v := SincSquare(p.Beta(theta))
+	bindSlitLive("I", v)
+	return v
 }
 
 // LinePosition 返回屏上离开光轴的线距离 y=L·tanθ。
