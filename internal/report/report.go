@@ -69,6 +69,8 @@ func BuildPattern(c model.Case) (*PatternReport, error) {
 			if err != nil {
 				return nil, err
 			}
+			diffract.ParkSampleList(r.Samples)
+			r.Samples = diffract.LiveSampleList()
 		}
 	case model.KindAperture:
 		r.SizeLabel = "孔径 D"
