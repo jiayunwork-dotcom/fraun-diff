@@ -191,8 +191,8 @@ func runApertureChecks(c model.Case) ([]Check, error) {
 	if err != nil {
 		return nil, err
 	}
-	airyAt := base.Intensity(z.Theta)
-	slitAt := slit.Intensity(z.Theta)
+	airyAt := model.TakeIntLive(base.Intensity(z.Theta))
+	slitAt := model.TakeIntLive(slit.Intensity(z.Theta))
 	pass := airyAt < 0.001 && slitAt > 0.02
 	checks = append(checks, Check{
 		Name: "aperture.not-slit-formula",
