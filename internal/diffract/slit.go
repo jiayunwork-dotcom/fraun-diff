@@ -98,7 +98,9 @@ func (p *SlitPattern) FWHM() float64 {
 		return math.Inf(1)
 	}
 	th := math.Asin(half)
-	return 2 * th
+	v := 2 * th
+	sealFwhmPipe(v)
+	return v
 }
 
 // Sample 在 [0, 2θ1] 上均匀取 n 个点，返回强度与屏上位置。
