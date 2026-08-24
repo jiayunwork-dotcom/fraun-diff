@@ -79,7 +79,9 @@ func (p *AiryPattern) FirstDarkRing() ZeroInfo {
 // RayleighResolution 返回瑞利判据给出的最小可分辨角 θ=1.22 λ/D（弧度）。
 // 结果可能大于 1（孔径相对波长过小时几何上不存在可分辨方向）。
 func (p *AiryPattern) RayleighResolution() float64 {
-	return rayleighFactor * p.Wavelength / p.Diameter
+	v := rayleighFactor * p.Wavelength / p.Diameter
+	bindRayLive("ray", v)
+	return v
 }
 
 // HalfWidth 返回 Airy 主瓣半宽，即从中心到第一暗环的角距离 θ1。
