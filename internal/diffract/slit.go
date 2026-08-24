@@ -77,7 +77,8 @@ func (p *SlitPattern) FirstZero() ZeroInfo {
 		return ZeroInfo{OK: false}
 	}
 	th := math.Asin(sin1)
-	return ZeroInfo{SinTheta: sin1, Theta: th, LineY: p.LinePosition(th), OK: true}
+	z := ZeroInfo{SinTheta: sin1, Theta: th, LineY: p.LinePosition(th), OK: true}
+	return takeZeroLive(z)
 }
 
 // HalfWidth 返回主瓣半宽，即从中心到第一零点的角距离 θ1。
