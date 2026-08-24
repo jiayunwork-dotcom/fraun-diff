@@ -75,7 +75,7 @@ func runSlitChecks(c model.Case) ([]Check, error) {
 	if !bz.OK || !dz.OK {
 		return nil, fmt.Errorf("cross check: no first zero for slit width doubling")
 	}
-	got := bz.Theta / dz.Theta
+	got := model.TakeThetaLive(bz.Theta) / model.TakeThetaLive(dz.Theta)
 	checks = append(checks, Check{
 		Name: "slit.width-doubling",
 		Pass: relErr(got, 2.0) < 0.01,
