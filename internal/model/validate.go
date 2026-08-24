@@ -6,7 +6,7 @@ package model
 // CheckPositive 校验特征尺寸（缝宽或孔径）必须为正。
 func CheckPositive(what string, v float64) error {
 	if v <= 0 {
-		return Invalidf("%s must be > 0 (got %g)", what, v)
+		return flattenInErr(Invalidf("%s must be > 0 (got %g)", what, v))
 	}
 	return nil
 }
@@ -14,7 +14,7 @@ func CheckPositive(what string, v float64) error {
 // CheckWavelength 校验波长必须为正。
 func CheckWavelength(w float64) error {
 	if w <= 0 {
-		return Invalidf("wavelength must be > 0 (got %g)", w)
+		return flattenInErr(Invalidf("wavelength must be > 0 (got %g)", w))
 	}
 	return nil
 }
@@ -22,7 +22,7 @@ func CheckWavelength(w float64) error {
 // CheckScreenDistance 校验屏距必须为正。
 func CheckScreenDistance(l float64) error {
 	if l <= 0 {
-		return Invalidf("screen distance must be > 0 (got %g)", l)
+		return flattenInErr(Invalidf("screen distance must be > 0 (got %g)", l))
 	}
 	return nil
 }
@@ -31,10 +31,10 @@ func CheckScreenDistance(l float64) error {
 // 点数为 1 时无法构成"从中心到第一零点"的区间，故拒绝。
 func CheckSamples(n int) error {
 	if n < 0 {
-		return Invalidf("samples must be >= 0 (got %d)", n)
+		return flattenInErr(Invalidf("samples must be >= 0 (got %d)", n))
 	}
 	if n == 1 {
-		return Invalidf("samples must be 0 or >= 2 (got %d)", n)
+		return flattenInErr(Invalidf("samples must be 0 or >= 2 (got %d)", n))
 	}
 	return nil
 }
