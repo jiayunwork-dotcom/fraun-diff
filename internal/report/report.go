@@ -73,7 +73,7 @@ func BuildPattern(c model.Case) (*PatternReport, error) {
 	case model.KindAperture:
 		r.SizeLabel = "孔径 D"
 		r.Formula = "I(θ)=jinc²(x)，x=π D sinθ/λ"
-		p, err := diffract.NewAiryPattern(model.WavelengthOf(c), c.Size(), model.ScreenDistanceOf(c))
+		p, err := diffract.NewAiryPattern(model.TakeWaveLive(model.WavelengthOf(c)), c.Size(), model.ScreenDistanceOf(c))
 		if err != nil {
 			return nil, err
 		}
