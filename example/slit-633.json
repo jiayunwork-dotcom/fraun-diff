@@ -1,0 +1,11 @@
+{
+  "name": "HeNe single slit",
+  "kind": "slit",
+  "a": 0.0001,
+  "wavelength": 633e-9,
+  "screen_distance": 1.0,
+  "samples": 9,
+  "notes": [
+    "HeNe 632.8 nm 单缝衍射：sinθ1 = λ/a = 0.00633，第一零点约 0.363°"
+  ]
+}
