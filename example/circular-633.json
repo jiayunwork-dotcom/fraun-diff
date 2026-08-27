@@ -1,0 +1,11 @@
+{
+  "name": "HeNe circular aperture",
+  "kind": "aperture",
+  "diameter": 0.0001,
+  "wavelength": 633e-9,
+  "screen_distance": 1.0,
+  "samples": 9,
+  "notes": [
+    "圆孔 Airy 斑：sinθ1 = 1.22 λ/D = 0.00772，瑞利分辨角约 0.442°"
+  ]
+}
