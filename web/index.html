@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夫琅禾费衍射核算</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>夫琅禾费单缝 / 圆孔衍射</h1>
+  <p>提交缝宽或孔径、波长与屏距，由后端给出第一零点与中心强度。</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>算例 JSON</h2>
+    <textarea id="body" rows="12">{
+  "name": "HeNe single slit",
+  "kind": "slit",
+  "a": 0.0001,
+  "wavelength": 6.33e-7,
+  "screen_distance": 1.0,
+  "samples": 9
+}</textarea>
+    <div class="actions">
+      <button id="btn-example" type="button">加载示例</button>
+      <button id="btn-run" type="button">核算 /api/pattern</button>
+    </div>
+    <p id="hint" class="hint"></p>
+  </section>
+  <section class="panel" id="err-panel" hidden><h2>后端错误</h2><pre id="err-text"></pre></section>
+  <section class="panel" id="out-panel" hidden><h2>结果</h2><table id="out-table"></table></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
